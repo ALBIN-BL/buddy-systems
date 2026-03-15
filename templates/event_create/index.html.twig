@@ -1,0 +1,53 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Création d'un événement{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/eventForm.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="top-header-section">
+        <div class="title-card">
+            <h1>Créer un nouvel événement</h1>
+        </div>
+    </div>
+
+    <div class="blue-content-section">
+        <div class="form-card">
+
+            {{ form_start(form) }}
+
+            <div class="form-group">
+                {{ form_label(form.description, 'Description', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.description, {attr: {class: 'form-control', placeholder: 'De quoi parle votre événement ?'}}) }}
+                {{ form_errors(form.description) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.date, 'Date de l\'événement', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.date, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.date) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.location, 'Lieu', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.location, {attr: {class: 'form-control', placeholder: 'Adresse ou Ville'}}) }}
+                {{ form_errors(form.location) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.maxNumberRegistration, 'Nombre max. de participants', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.maxNumberRegistration, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.maxNumberRegistration) }}
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Confirmer la création
+            </button>
+
+            {{ form_end(form) }}
+
+        </div>
+    </div>
+{% endblock %}

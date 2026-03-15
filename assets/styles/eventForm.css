@@ -1,0 +1,138 @@
+:root {
+    --yellow: #FFDE4A;
+    --dark-blue: #1E2A38;
+    --light-blue: #DEF3FF;
+    --blue: #38A3EE;
+    --grey-input: #f3f4f6;
+    --border-input: #d1d5db;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    color: var(--dark-blue);
+    background-color: var(--blue);
+    display: flex;
+    flex-direction: column;
+}
+
+.top-header-section {
+    background-color: #D0EEFF;
+    width: 100%;
+    padding: 2vw;
+    display: flex;
+    justify-content: center;
+}
+
+.title-card {
+    background-color: var(--light-blue);
+    width: 100%;
+    max-width: 70vw;
+    border-radius: 1vw;
+    padding: 1.25vw;
+    box-shadow: 0 0.5vw 0.5vw rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.title-card h1 {
+    margin: 0;
+    font-size: 1.5vw;
+    color: var(--dark-blue);
+    font-weight: 600;
+}
+
+.blue-content-section {
+    background-color: var(--blue);
+    width: 100%;
+    padding-top: 2vw;
+    padding-bottom: 4vw;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.form-card {
+    background-color: white;
+    width: 100%;
+    max-width: 50vw;
+    border-radius: 1vw;
+    padding: 2vw;
+    box-shadow: 0 0.5vw 0.5vw rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vw;
+}
+
+.form-group {
+    margin-bottom: 1.5vw;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5vw;
+    font-weight: 700;
+    color: var(--dark-blue);
+    font-size: 1vw;
+}
+
+.form-card input[type="text"],
+.form-card input[type="date"],
+.form-card input[type="number"],
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 0.8vw;
+    border: 1px solid var(--border-input);
+    border-radius: 0.5vw;
+    background-color: var(--grey-input);
+    font-size: 1vw;
+    transition: border-color 0.2s;
+}
+
+.form-card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    background-color: white;
+}
+
+.btn-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 1vw 0;
+    border-radius: 1vw;
+    font-size: 1.1vw;
+    background-color: var(--yellow);
+    color: var(--dark-blue);
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    margin-top: 1vw;
+    transition: opacity 0.2s;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+@media (min-width: 769px) {
+    .event-form-container {
+        width: 50%;
+        padding: 40px;
+    }
+}

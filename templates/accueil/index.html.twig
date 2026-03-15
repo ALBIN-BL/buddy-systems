@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('/styles/accueil.css') }}">
+{% endblock %}
+
+{% block header %}
+    <div class="subsection-header">
+
+        <a href="/login/" class="login">
+            Se connecter
+        </a>
+
+        <a href="/register/" class="register">
+            S'inscrire
+        </a>
+
+    </div>
+{% endblock %}
+{% block content %}
+<div class="intro">
+
+    <div class="accueil-text">
+        <h1>
+            Rencontrez<br/>
+            Partagez<br/>
+            Grandissez
+        </h1>
+        <p>Une plateforme qui rapproche les étudiants internationaux et locaux.</p>
+        <a href="/register/" class="register">
+            S'inscrire maintenant
+        </a>
+    </div>
+
+    <img src="{{ asset('img/accueil/rencontre.png') }}" alt="">
+
+</div>
+
+<div class="desc">
+
+    <a href="/login/" class="accueil-profil">
+        <img src="{{ asset('img/accueil/profile.png') }}" alt="">
+        <h2>1. Créer un profil</h2>
+        <p>Inscrivez-vous et éditez votre profil.</p>
+    </a>
+
+    <a href="/login/" class="accueil-trouve-buddy">
+        <img src="{{ asset('img/accueil/trouver_buddy.png') }}" alt="">
+        <h2>2. Trouver un Buddy</h2>
+        <p>Cherchez et entrez en contact avec étudiant local.</p>
+    </a>
+
+    <a href="/login/" class="accueil-activite">
+        <img src="{{ asset('img/accueil/calendrier.png') }}" alt="">
+        <h2>3. Organiser des activités</h2>
+        <p>Plannifiez des événements et des sorties.</p>
+    </a>
+
+</div>
+
+<div class="accueil-footer">
+
+    <p>Rejoignez la communauté Buddy System dès aujourd'hui !</p>
+    <a href="/register/" class="register">
+        S'inscrire gratuitement
+    </a>
+
+</div>
+{% endblock %}

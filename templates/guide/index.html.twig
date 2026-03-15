@@ -1,0 +1,231 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Découvrez Reims{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/guide.css') }}">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+{% endblock %}
+
+{% block content %}
+    <div class="introduction">
+        <div class="discover">
+            <div class="discover-content">
+                <h1>Découvrez<br>Reims</h1>
+                <p class="text-content">Histoire, culture et bonnes<br> adresses pour profiter<br> pleinement de la ville.</p>
+            </div>
+            <div class="discover-image">
+                <img src="{{ asset('img/guide/cathedral_reims_3D.png') }}" alt="Cathédrale de Reims">
+            </div>
+        </div>
+    </div>
+
+    <div class="recommendation-section">
+        <div class="recommendation">
+            <h2>À visiter absolument</h2>
+            <div class="guide">
+                {% for visit in visits %}
+                    <div class="card">
+                        <div class="card-image {{ loop.index in [1, 4] ? 'bg-yellow' : 'bg-blue' }}">
+                            <img src="{{ asset('img/' ~ visit.image) }}" alt="{{ visit.name }}">
+                        </div>
+                        <div class="card-text">
+                            {{ visit.name }}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="output-section">
+        <h2>Où manger & sortir</h2>
+        {% if api_error %}
+            <div class="api-error-banner">
+                <strong>⚠️ Information :</strong> {{ api_error }}
+            </div>
+        {% endif %}
+        <div class="map-section">
+            <div class="map-container">
+                <div id="ma-carte" class="map"></div>
+            </div>
+            <div class="map-filter-list">
+                <h3>Catégories</h3>
+                <ul>
+                    <li>
+                        <button class="filter-btn active" data-category="all">
+                            🌍 Tout voir
+                        </button>
+                    </li>
+
+                    {% for category in outputs %}
+                        <li>
+                            <div class="category-wrapper">
+
+                                <button class="filter-btn" data-category="{{ category.name }}">
+                                    {{ category.icon }} {{ category.name }}
+                                    {% if category.sub_categories is not empty %}
+                                        <span class="arrow">▼</span>
+                                    {% endif %}
+                                </button>
+
+                                {% if category.sub_categories is not empty %}
+                                    <ul class="submenu" id="submenu-{{ category.name }}">
+                                        {% for subName, places in category.sub_categories %}
+                                            <li>
+                                                <button class="sub-filter-btn"
+                                                        data-parent="{{ category.name }}"
+                                                        data-sub="{{ subName }}">
+                                                    ↳ {{ subName }}
+                                                </button>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+
+                            </div> </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const mapData = {{ outputs|json_encode|raw }} || [];
+            const centerPoint = {{ town_hall|json_encode|raw }};
+
+            var lat = centerPoint ? centerPoint.latitude : 49.258329;
+            var lon = centerPoint ? centerPoint.longitude : 4.031696;
+            var map = L.map('ma-carte').setView([lat, lon], 13);
+
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+
+            var markersLayer = L.layerGroup().addTo(map);
+
+            function displayMarkers(categoryFilter, subTypeFilter = null) {
+                markersLayer.clearLayers();
+                var bounds = L.latLngBounds();
+                var hasPoints = false;
+
+                if (categoryFilter === 'all' || categoryFilter === 'mairie_only') {
+                    var m = L.marker([lat, lon]);
+                    m.bindPopup('<b>Hôtel de Ville</b>');
+                    markersLayer.addLayer(m);
+                    bounds.extend([lat, lon]);
+                    hasPoints = true;
+                }
+
+                if (categoryFilter !== 'mairie_only' && mapData.length > 0) {
+                    mapData.forEach(function(cat) {
+                        if (categoryFilter === 'all' || categoryFilter === cat.name) {
+
+                            let icon = L.divIcon({
+                                className: 'emoji-marker',
+                                html: cat.icon || '📍',
+                                iconSize: [30, 30],
+                                iconAnchor: [15, 15]
+                            });
+
+                            if (subTypeFilter) {
+                                if (cat.sub_categories && cat.sub_categories[subTypeFilter]) {
+                                    cat.sub_categories[subTypeFilter].forEach(p => addP(p, icon));
+                                }
+                            } else if (cat.coordinated) {
+                                cat.coordinated.forEach(p => addP(p, icon));
+                            }
+                        }
+                    });
+                }
+
+                function addP(p, i) {
+                    if (p.lat && p.lng) {
+                        var m = L.marker([p.lat, p.lng], {icon: i}).bindPopup(`<b>${p.name}</b>`);
+                        markersLayer.addLayer(m);
+                        bounds.extend([p.lat, p.lng]);
+                        hasPoints = true;
+                    }
+                }
+
+                if (categoryFilter === 'mairie_only') {
+                    map.setView([lat, lon], 13);
+                } else if (hasPoints && bounds.isValid()) {
+                    map.fitBounds(bounds, { padding: [50, 50] });
+                }
+            }
+
+            displayMarkers('mairie_only');
+
+            const mainButtons = document.querySelectorAll('.filter-btn');
+            const subButtons = document.querySelectorAll('.sub-filter-btn');
+
+            mainButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    const category = this.getAttribute('data-category');
+                    const wrapper = this.closest('.category-wrapper');
+                    const isAlreadyActive = this.classList.contains('active');
+
+                    document.querySelectorAll('.category-wrapper').forEach(w => w.classList.remove('open'));
+                    mainButtons.forEach(b => b.classList.remove('active'));
+                    subButtons.forEach(b => b.classList.remove('active'));
+
+                    if (category === 'all') {
+                        this.classList.add('active');
+                        displayMarkers('all');
+                    }
+                    else if (isAlreadyActive) {
+                        displayMarkers('mairie_only');
+                    }
+                    else {
+                        this.classList.add('active');
+                        if (wrapper && wrapper.querySelector('.submenu')) {
+                            wrapper.classList.add('open');
+                        }
+                        displayMarkers(category);
+                    }
+                });
+            });
+
+            subButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+
+                    const parentCategory = this.getAttribute('data-parent');
+                    const subType = this.getAttribute('data-sub');
+
+                    subButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    mainButtons.forEach(b => {
+                        if (b.getAttribute('data-category') === parentCategory) {
+                            b.classList.add('active');
+                            const w = b.closest('.category-wrapper');
+                            if (w) w.classList.add('open');
+                        } else {
+                            b.classList.remove('active');
+                        }
+                    });
+
+                    displayMarkers(parentCategory, subType);
+                });
+            });
+        });
+    </script>
+{% endblock %}

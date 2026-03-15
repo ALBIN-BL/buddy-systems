@@ -1,0 +1,201 @@
+/* Introduction */
+body{
+    width: 100%;
+}
+
+.intro{
+    background-color: #d6edfd;
+    justify-content: space-around;
+    padding: 2vw 8vw;
+    align-items: center;
+}
+
+.intro img{
+    max-width: 25vw;
+    max-height: 25vw;
+}
+
+/* Search */
+
+.trouve-search{
+    padding: 2vw 8vw;
+    background-color: #e2f2ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap:1vw;
+    padding: 2vw 8vw;
+    width: 100%;
+    flex-grow: 1;
+}
+
+form div{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap:0.5vw;
+
+}
+span{
+    width: 100%;
+}
+
+label{
+    font-size: 1.2rem;
+}
+
+label, select, input, .btn-login, .trouve-filter-btn{
+    width: 100%;
+    text-align: center;
+    padding: 0.5vw;
+}
+
+.trouve-filter-btn, input, select{
+    background-color: #f0eff0;
+    border: 3px solid #747e88;
+    border-radius: 10px;
+}
+
+
+
+select, input, .btn-login, .trouve-filter-btn{
+    font-size: 1rem;
+}
+
+.btn-login{
+    background-color: #f0c95f;
+}
+
+
+
+/* Students */
+
+.trouve-students{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap:2rem;
+    padding: 2vw 8vw;
+}
+
+/* Buddy */
+
+.trouve-buddy{
+    background-color: #d6edfd;
+    border-radius: 15px;
+    gap: 2rem;
+    width: 400px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2vw;
+}
+
+.trouve-profile{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width:100%;
+    box-sizing: border-box;
+}
+
+.trouve-buddy-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 1vw;
+}
+
+
+.trouver-lang, .trouver-interest{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5vw;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+}
+
+.trouve-buddy li{
+    border-radius: 5px;
+    padding: 0.4vw;
+}
+
+.trouver-interest li{
+    background-color: #60a0da;
+}
+
+.trouver-lang li{
+    background-color: white;
+}
+
+.ask-sponsorship{
+    border-radius: 5px;
+    background-color: #f0c95f;
+    width: 100%;
+    padding: 1vw;
+    box-sizing: border-box;
+    border:none;
+}
+
+.trouve-students img{
+    border-radius: 100%;
+    width: 100px;
+    height: 100px;
+    border: 1px solid #f8e16a;
+}
+
+
+@media screen and (min-width: 1000px){
+    .trouve-search form{
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .trouve-search span div{
+        width: 100%;
+    }
+
+    .trouve-search div{
+        display: flex;
+        flex-direction: column;
+    }
+
+    span, .trouve-filter-btn, .trouve-search div{
+        width: 75%;
+    }
+
+    .trouve-buddy{
+        font-size: 1.2rem;
+        padding: 1vw;
+    }
+
+    .trouve-students{
+        flex-direction: row;
+        justify-content: center;
+        align-items: stretch;
+    }
+
+}

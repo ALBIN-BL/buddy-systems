@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta lang="fr">
+        <meta media="screen">
+        <title>{% block title %}{% endblock %} | Buddy System</title>
+        <link rel="icon" href="{{ asset('/img/logo.png') }}">
+        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+            <script src="https://cdn.botpress.cloud/webchat/v3.5/inject.js"></script>
+            <script src="https://files.bpcontent.cloud/2026/01/18/20/20260118205946-CNV52YKN.js" defer></script>
+        {% endblock %}
+    </head>
+    <body>
+        <div class="header">
+            <a href="/">
+                <img src="{{ asset('/img/logo.png') }}" alt="Logo Buddy System">
+            </a>
+            {% block header %}{% endblock %}
+        </div>
+
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        {% block body %}{% endblock %}
+    </body>
+</html>

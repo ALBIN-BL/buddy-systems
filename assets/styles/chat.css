@@ -1,0 +1,215 @@
+.app-container {
+    overflow: hidden;
+    display: flex;
+    height: 100vh;
+    font-family: sans-serif;
+}
+
+.sidebar {
+    width: 350px;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-area {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: #f0f2f5;
+    overflow: hidden;
+}
+
+.conv-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.conv-item:checked{
+    content: "a";
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.user-name {
+    font-weight: bold;
+    display: block;
+}
+
+.chat-header {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+}
+
+.avatar-sm {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    font-size: 2vh;
+    margin-bottom: 10px;
+}
+
+.message-content {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    max-width: 70%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+/* Zone Envoi */
+.chat-input-area {
+    flex-shrink: 0;
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #ddd;
+}
+
+.input-wrapper {
+    display: flex;
+    background: #f0f2f5;
+    padding: 5px 15px;
+    border-radius: 25px;
+    align-items: center;
+}
+
+.input-wrapper input {
+    flex-grow: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    outline: none;
+    font-size: 2vh
+}
+
+
+.showContact-content {
+    display: none;
+    position: absolute;
+    background-color: #f1f1f1;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+
+.showContact-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+
+.showContact-content a:hover {background-color: #ddd;}
+
+.show {
+    display: block;
+}
+
+.material-symbols-rounded {
+    pointer-events: none;
+}
+
+.menu-button{
+    background: #38a2ec;
+    border-style: hidden;
+}
+
+.conversation{
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.user-info{
+    display: flex;
+    padding: 10px;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.user-info-name{
+    display: flex;
+    align-items: center;
+}
+
+.button-send{
+    padding: 1vh;
+    border-radius:100px ;
+}
+
+.header-user{
+    font-size: 2vh
+}
+
+.message-date{
+    display: flex;
+    justify-content: end;
+    font-size:1.3vh;
+    color: #4a5568;
+}
+
+
+.no-conv{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background: #8fcaf6;
+    border: #58a0e8 solid;
+    font-size: 2vh;
+    flex-direction: column;
+    padding: 2vh;
+}
+
+.ask-sponsorship{
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+}
+
+.btn-accept, .btn-deny{
+    border-radius: 15px;
+    gap: 0.2em;
+}
+
+.btn-accept{
+    background-color: #ffde4a;
+}
+
+.btn-deny{
+    color: #ffde4a;
+    background-color: #1e2a38;
+}

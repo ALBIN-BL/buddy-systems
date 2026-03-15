@@ -1,0 +1,35 @@
+{% for message in chats %}
+    <div class="chat-messages"
+        {% if app.user.id == message.senderId %}
+         style="align-items: end">
+        <div class="user-info">
+            Vous
+        </div>
+
+        {% else %}
+            style="align-items: start">
+            <div class="user-info">
+                <a href="{{ path('app_report_someone', {id_chat: message.chatId}) }}">
+                    <span class="material-symbols-outlined" style="color: red; font-size: 2vh">report</span>
+                </a>
+                <div class="user-info-name">
+                    {{ message.lastname }} {{ message.firstname }}
+                </div>
+
+            </div>
+        {% endif %}
+
+        <div class="message-content">
+            {% if message.message == '~!~ SPONSORSHHIP REQUEST ~!~' %}
+                Bonjour, accepteras-tu d'être mon parrain ? {{ message.id }}<br>
+                <div class="ask-sponsorship">
+                    <a href="{{ path('app_profile_ask_sponsorship_accept', {id: message.senderId}) }}" class="btn-accept">Accepter</a><br>
+                    <a href="{{ path('app_profile_ask_sponsorship_deny', {id: message.senderId}) }}" class="btn-deny">Refuser</a>
+                </div>
+            {% else %}
+            {{ message.message }}
+            {% endif %}
+            <div class="message-date">{{ message.datecreation.format('d/m/Y') }} - {{ message.datecreation.format('H:i') }}</div>
+        </div>
+    </div>
+{% endfor %}

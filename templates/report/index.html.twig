@@ -1,0 +1,31 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ asset('styles/report.css') }}">
+{% endblock %}
+
+{% block title %}Report {% endblock %}
+
+{% block content %}
+    {# Report that need to be review #}
+    <div class="main-container">
+        <a href="{{ path('app_report_todo', {page: '1'}) }}">
+            Voir les signalements qui doivent être traité
+        </a>
+    </div>
+
+    {# Report the personnal done or is doing #}
+    <div class="main-container">
+        <a href="{{ path('app_report_personnal', {page: '1'}) }}">
+            Voir les signalements dont vous vous occupez / vous êtes déjà occupé.
+        </a>
+    </div>
+
+    {# Report already done #}
+    <div class="main-container">
+        <a href="{{ path('app_report_done', {page: '1'}) }}">
+            Voir les signalements déjà résolu
+        </a>
+    </div>
+
+{% endblock %}

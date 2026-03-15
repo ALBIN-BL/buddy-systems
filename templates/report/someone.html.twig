@@ -1,0 +1,32 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}
+Report {{ chat.sender.lastname|capitalize }} {{ chat.sender.firstname|capitalize }}
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/report.css') }}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="show">
+        <h1>
+            Message Envoyé par
+            {% if chat.sender is null %}
+                Utilisateur supprimé
+            {% else %}
+                {{ chat.sender.firstname }} {{ chat.sender.lastname }}
+            {% endif %}
+        </h1>
+        <div class="chat">Message: {{ chat.message }}</div>
+
+        <h2>Motif du Signalement :</h2>
+        {{ form_start(form) }}
+            {{ form_row(form.reason, {label: ' '}) }}
+            {{ form_row(form.save, {label: 'Envoyer'}) }}
+        {{ form_end(form) }}
+
+    </div>
+
+{% endblock %}

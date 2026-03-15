@@ -1,0 +1,203 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/eventDesc.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock %}
+
+{% block title %}Description de l'événement{% endblock %}
+
+{% block content %}
+    <div class="top-header-section">
+        <div class="title-card">
+            <h1>Description de l'événement</h1>
+        </div>
+    </div>
+
+    <div class="mid-header-section">
+        <div class="action-container">
+            {% if app.user %}
+                {% if app.user == event.organizer %}
+                    <div class="action-container-admin">
+                        <a href="{{ path('app_event_edit', {id: event.id}) }}" class="btn-yellow-full">
+                            Modifier l'événement
+                        </a>
+
+                        <form method="post" action="{{ path('app_event_delete', {id: event.id}) }}" id="delete-form" class="form-delete">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ event.id) }}">
+                            <button type="button" class="btn-delete-event" id="btn-delete">
+                                Supprimer cet événement
+                            </button>
+                        </form>
+                    </div>
+
+                {% else %}
+                    {% if app.user in event.participants %}
+                        <a href="{{ path('app_event_unsubscribe', {id: event.id}) }}" class="btn-dark-blue-full" id="btn-unsubscribe">
+                            Se désinscrire de cet événement
+                        </a>
+                    {% elseif event.participants|length >= event.maxNumberRegistration %}
+                        <button class="btn-event-full btn-full-disabled" disabled>
+                            Événement Complet
+                        </button>
+                    {% else %}
+                        <a href="{{ path('app_event_subscribe', {id: event.id}) }}" class="btn-yellow-full" id="btn-subscribe">
+                            S'inscrire à cet événement
+                        </a>
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="blue-content-section">
+
+        <div class="content-card">
+
+            <div class="detail-line">
+                <span class="label">Description :</span> {{ event.description|striptags }}
+            </div>
+
+            <div class="detail-line">
+                <span class="label">Date :</span> {{ event.date|date('d/m/Y') }}
+            </div>
+
+            <div class="detail-line">
+                <span class="label">Participants max :</span> {{ event.maxNumberRegistration }}
+            </div>
+
+            <div class="detail-line">
+                <span class="label">Adresse :</span>
+                {% if event.location %}
+                    {{ event.location.line1 }}, {{ event.location.city }}, {{ event.location.cp }}
+                {% else %}
+                    Non renseignée
+                {% endif %}
+            </div>
+
+            <div class="detail-line">
+                <span class="label">Organisateur :</span>
+                {% if event.organizer %}
+                    <a href="{{ path('app_profile_show', {id: event.organizer.id}) }}" class="participant-item">
+                        <div class="avatar-circle">
+                            {% if event.organizer.avatarBase64 is defined and event.organizer.avatarBase64 %}
+                                <img src="data:image/jpeg;base64,{{ event.organizer.avatarBase64 }}" alt="Avatar">
+                            {% else %}
+                                <img src="https://ui-avatars.com/api/?name={{ event.organizer.firstname|capitalize }}+{{ event.organizer.lastname|capitalize }}&background=d1d5db&color=333&size=128&bold=true" alt="Avatar">
+                            {% endif %}
+                        </div>
+                        <span>{{ event.organizer.lastName|capitalize }} {{ event.organizer.firstName|capitalize }}</span>
+                    </a>
+                {% else %}
+                    Non renseigné
+                {% endif %}
+            </div>
+
+            <div class="detail-line no-border">
+                <span class="label">Participants :</span>
+
+                {% if event.participants|length > 0 %}
+                    <ul class="participant-list">
+                        {% for participant in event.participants %}
+                            <li>
+                                <a href="{{ path('app_profile_show', {id: participant.id}) }}" class="participant-item">
+                                    <div class="avatar-circle">
+                                        {% if participant.avatarBase64 is defined and participant.avatarBase64 %}
+                                            <img src="data:image/jpeg;base64,{{ participant.avatarBase64 }}" alt="Avatar">
+                                        {% else %}
+                                            <img src="https://ui-avatars.com/api/?name={{ participant.lastname|capitalize }}+{{ participant.firstname|capitalize }}&background=d1d5db&color=333&size=128&bold=true" alt="Avatar">
+                                        {% endif %}
+                                    </div>
+
+                                    <span {% if app.user == participant %}{% endif %}>
+                                        {{ participant.firstName|capitalize }} {{ participant.lastName|capitalize }}
+                                    </span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <br>
+                    <span class="no-participant">Aucun inscrit.</span>
+                {% endif %}
+            </div>
+
+            <div class="bottom-spacer"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const swalConfig = {
+                buttonsStyling: false,
+                customClass: {
+                    popup: 'swal2-popup',
+                    title: 'swal2-title',
+                    htmlContainer: 'swal2-html-container',
+                    confirmButton: 'swal2-confirm',
+                    cancelButton: 'swal2-cancel',
+                    icon: 'swal2-icon'
+                }
+            };
+
+            const unsubscribeBtn = document.getElementById('btn-unsubscribe');
+            if (unsubscribeBtn) {
+                unsubscribeBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+
+                    Swal.fire({
+                        title: 'Se désinscrire ?',
+                        text: "Vous ne ferez plus partie de la liste des participants.",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Oui, me désinscrire',
+                        cancelButtonText: 'Annuler'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = this.href;
+                        }
+                    });
+                });
+            }
+
+            const subscribeBtn = document.getElementById('btn-subscribe');
+            if (subscribeBtn) {
+                subscribeBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+
+                    Swal.fire({
+                        title: 'Confirmer l\'inscription',
+                        text: "Voulez-vous vraiment participer à cet événement ?",
+                        icon: 'question',
+                        showCancelButton: true,
+                        confirmButtonText: 'Oui, je participe !',
+                        cancelButtonText: 'Annuler'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = this.href;
+                        }
+                    });
+                });
+            }
+
+            const deleteBtn = document.getElementById('btn-delete');
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', function() {
+                    Swal.fire({
+                        title: 'Supprimer cet événement ?',
+                        text: "Cette action est irréversible !",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Oui, supprimer',
+                        cancelButtonText: 'Annuler'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            document.getElementById('delete-form').submit();
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+{% endblock %}

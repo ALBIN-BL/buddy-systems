@@ -1,0 +1,65 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/profile.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="profile-wrapper">
+        <div class="app-container">
+
+            <header class="profile-header">
+                <div class="profile-card">
+                    <h1>Modifier mes informations</h1>
+                </div>
+            </header>
+
+            <div class="content-zone edit-mode">
+
+                {{ form_start(userForm, {attr: {class: 'full-width-form'}}) }}
+
+                <div class="profile-card form-container">
+
+                    {{ form_start(userForm) }}
+
+                    {{ form_errors(userForm) }}
+
+                    <h3>Informations Personnelles</h3>
+
+                    <div class="form-group">{{ form_row(userForm.firstname) }}</div>
+                    <div class="form-group">{{ form_row(userForm.lastname) }}</div>
+                    <div class="form-group">{{ form_row(userForm.email) }}</div>
+                    <div class="form-group">{{ form_row(userForm.phone) }}</div>
+                    <div class="form-group">{{ form_row(userForm.datebirth) }}</div>
+                    <div class="form-group">{{ form_row(userForm.study) }}</div>
+                    <div class="form-group">{{ form_row(userForm.nationality) }}</div>
+                    <div class="form-group">{{ form_row(userForm.gender) }}</div>
+
+                    <h3>Mon Adresse</h3>
+
+                    {% for addressField in userForm.addresses %}
+                        <div class="address-box">
+                            <div class="form-group">{{ form_row(addressField.line1) }}</div>
+                            <div class="form-group">{{ form_row(addressField.cp) }}</div>
+                            <div class="form-group">{{ form_row(addressField.city) }}</div>
+                        </div>
+                    {% endfor %}
+
+                    {{ form_rest(userForm) }}
+                </div>
+                <div class="form-actions-bar">
+                    <button type="submit" class="btn-save">Valider les modifications</button>
+                    <a href="{{ path('app_profile_show', {id: user.id}) }}" class="btn-cancel">Annuler les modifications</a>
+                </div>
+
+                {{ form_end(userForm) }}
+
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

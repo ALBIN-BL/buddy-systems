@@ -1,0 +1,130 @@
+.main-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 20px;
+    margin: 20px;
+
+    border: #747e88 solid 1px;
+    border-radius: 8px;
+    font-size: 2vw;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+.reports{
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+
+}
+
+footer{
+    display: flex;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+footer a{
+    padding: 5px 5px;
+}
+
+.report{
+    padding: 20px;
+    background: white;
+    border: #747e88 solid 2px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Show page */
+.show {
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    border: 1px solid #e0e6ed;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    font-family: 'Inter', sans-serif;
+    color: #2d3748;
+}
+
+h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    align-self: flex-start;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #ffcc00;
+}
+
+.reason, .chat, .show > div {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #cbd5e0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.reason { border-left-color: #f56565; }
+.chat { border-left-color: #4299e1; }
+
+h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 25px 0 10px 0;
+    color: #1a2b3c;
+}
+textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    line-height: 1.5;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 15px;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #ffcc00;
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.1);
+}
+
+button[type="submit"] {
+    background-color: #1a2b3c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+button:hover {
+    background-color: #2d3a4d;
+    transform: translateY(-1px);
+}

@@ -1,0 +1,121 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+    background-color: #58a0e8; /* Meme couleur que l'app de base */
+    font-family: Arial, sans-serif;
+}
+
+.invalid-credential {
+    font-size: 40px;
+    color: darkred;
+    margin-bottom: 20px;
+}
+
+.logo-box {
+    display: flex;
+}
+
+img {
+    max-width: 100%;
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 40px 30px;
+    width: 80%;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #4a5568;
+    margin-bottom: 40px;
+    font-size: 40px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 3px solid #747e88;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 20px;
+}
+
+.forgot-password {
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+.forgot-password a {
+    color: #4a5568;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+/* Le bouton jaune */
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    background-color: #ebcc78;
+    border: none;
+    border-radius: 12px;
+    color: #4a5568;
+    font-size: 25px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #dec06a;
+}
+
+@media screen and (min-width: 851px) {
+    body {
+        flex-direction: row-reverse;
+        margin-left: 50px;
+        gap: 50px;
+        overflow: hidden;
+    }
+
+    .separator {
+        display: flex;
+        width: 3px;
+        background-color: #CDB67A;
+        height: 500px;
+        flex-shrink: 0;
+    }
+
+    .login-container {
+        background-color: white;
+        padding: 15px 50px;
+        width: 110vh;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        color: #4a5568;
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 15px;
+        border: 3px solid #747e88;
+        border-radius: 10px;
+        box-sizing: border-box;
+        font-size: 15px;
+    }
+}

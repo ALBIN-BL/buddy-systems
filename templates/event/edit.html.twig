@@ -1,0 +1,58 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Modifier l'événement{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/eventForm.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="top-header-section">
+        <div class="title-card">
+            <h1>Modifier l'événement</h1>
+        </div>
+    </div>
+
+    <div class="blue-content-section">
+        <div class="form-card">
+
+            {{ form_start(form) }}
+
+            <div class="form-group">
+                {{ form_label(form.description, 'Description', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.description, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.description) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.date, 'Date de l\'événement', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.date, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.date) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.location, 'Lieu', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.location, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.location) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.maxNumberRegistration, 'Nombre max. de participants', {label_attr: {class: 'form-label'}}) }}
+                {{ form_widget(form.maxNumberRegistration, {attr: {class: 'form-control'}}) }}
+                {{ form_errors(form.maxNumberRegistration) }}
+            </div>
+
+            <div class="action-container-admin">
+                <button type="submit" class="btn-yellow-full">
+                    Enregistrer les modifications
+                </button>
+                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn-dark-blue-full">
+                    Annuler
+                </a>
+            </div>
+
+            {{ form_end(form) }}
+
+        </div>
+    </div>
+{% endblock %}

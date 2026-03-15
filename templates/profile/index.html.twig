@@ -1,0 +1,309 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Mon Profil{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="profile-wrapper">
+        <div class="app-container">
+
+            <header class="profile-header">
+                <div class="profile-card">
+
+                    <div class="user-info">
+                        <div class="avatar-circle">
+                            {% if photoBase64 %}
+                                <img src="data:image/jpeg;base64,{{ photoBase64 }}" alt="Photo de profil de {{ user.firstname|capitalize }}" />
+                            {% else %}
+                                <img src="https://ui-avatars.com/api/?name={{ user.lastname|capitalize }}+{{ user.firstname|capitalize }}&background=d1d5db&color=333&size=128&bold=true" alt="Initiales de {{ user.firstname|capitalize }}"/>
+                            {% endif %}
+                        </div>
+
+                        <div class="user-details">
+                            <h1>{{ user.lastname|capitalize }} {{ user.firstname|capitalize }}</h1>
+                            <span class="badge">Étudiant Local</span>
+                            <div class="degree">
+                                🎓 {{ user.study }}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if app.user and app.user.id == user.id %}
+                        <a href="{{ path('app_profile_edit') }}" class="btn-edit">Modifier mon profil</a>
+                    {% elseif app.user and ((user.sponsor and user.sponsor.id == app.user.id) or (app.user.sponsor and app.user.sponsor.id == user.id)) %}
+                        <a href="{{ path('app_profile_revoke', {id: user.id}) }}" id="btn-revoke" class="btn-edit btn-logout">Révoquer le parrainage</a>
+                    {% else %}
+                        <a href="{{ path('app_profile_ask_sponsorship', {id: user.id}) }}" id="btn-ask" class="btn-edit">Demander un parrainage</a>
+                    {% endif %}
+
+                </div>
+            </header>
+
+            <div class="action-zone">
+                <div class="action-bar">
+
+                    {% if app.user and app.user.id == user.id %}
+                        <a href="{{ path('app_logout') }}" id="btn-logout" class="btn-large btn-logout">Se déconnecter</a>
+                        <a href="#" id="btn-delete" class="btn-large btn-delete">Supprimer le compte</a>
+                        <form id="form-delete" action="{{ path('app_profile_delete') }}" method="post" style="display: none;">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                        </form>
+                    {% else %}
+                        <a href="{{ path('app_chat_start', {id: user.id}) }}" class="btn-large btn-edit">Envoyer un message</a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <div class="content-zone">
+                <div class="content-area">
+
+                    <div class="row">
+
+                        <div class="card half">
+                            <span class="card-title">À propos :</span>
+                            <div class="info-list">
+                                <p><span class="info-label">Genre :</span> {{ user.gender }}</p>
+
+                                <p><span class="info-label">Habite à :</span>
+                                    {% for address in user.addresses %}
+                                        {{ address.line1 }} {{ address.city }} ({{ address.cp }}){% if not loop.last %}, {% endif %}
+                                    {% else %}
+                                        <span class="empty-msg">Non renseigné</span>
+                                    {% endfor %}
+                                </p>
+
+                                <p><span class="info-label">Nationalité :</span> {{ user.nationality }}</p>
+                                <p><span class="info-label">E-mail :</span> {{ user.email }}</p>
+                                <p><span class="info-label">Téléphone :</span> {{ user.phone }}</p>
+                                <p><span class="info-label">Date de naissance :</span> {{ user.datebirth|date('d/m/Y') }}</p>
+                            </div>
+                        </div>
+
+                        <div class="card half">
+
+                            <div class="sponsor-section">
+                                <span class="card-title">Vous parrainez :</span>
+                                <div class="sponsor-list-container">
+                                    {% for filleul in user.sponsoredStudents %}
+                                        <a href="{{ path('app_profile_show', {id: filleul.id}) }}" class="sponsor-item">
+                                            <div class="mini-avatar">
+                                                {% if filleul.avatarBase64 %}
+                                                    <img src="data:image/jpeg;base64,{{ filleul.avatarBase64 }}" alt="{{ filleul.firstname|capitalize }}">
+                                                {% else %}
+                                                    <img src="https://ui-avatars.com/api/?name={{ filleul.lastname|capitalize }}+{{ filleul.firstname|capitalize }}&background=d1d5db&color=333&size=128&bold=true" alt="Initiales de {{ filleul.firstname|capitalize }}">
+                                                {% endif %}
+                                            </div>
+                                            <span>{{ filleul.lastname|capitalize }} {{ filleul.firstname|capitalize }}</span>
+                                        </a>
+                                    {% else %}
+                                        <p class="empty-msg">Personne pour le moment.</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="card-title">Parrainé par :</span>
+                                <div class="sponsor-list-container">
+                                    {% if user.sponsor %}
+                                        <a href="{{ path('app_profile_show', {id: user.sponsor.id}) }}" class="sponsor-item">
+                                            <div class="mini-avatar">
+                                                {% if user.sponsor.avatarBase64 %}
+                                                    <img src="data:image/jpeg;base64,{{ user.sponsor.avatarBase64 }}" alt="{{ user.sponsor.firstname|capitalize }}">
+                                                {% else %}
+                                                    <img src="https://ui-avatars.com/api/?name={{ user.sponsor.lastname|capitalize }}+{{ user.sponsor.firstname|capitalize }}&background=d1d5db&color=333&size=128&bold=true" alt="Initiales de {{ user.sponsor.firstname|capitalize }}">
+                                                {% endif %}
+                                            </div>
+                                            <span>{{ user.sponsor.firstname|capitalize }} {{ user.sponsor.lastname|capitalize }}</span>
+                                        </a>
+                                    {% else %}
+                                        <p class="empty-msg">Vous n'êtes parrainé par personne.</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header-row">
+                            <h3 class="card-title">Centres d'intérêt</h3>
+
+                            {% if interestForm %}
+                                <button onclick="openInterestModal()" class="btn-mini-edit">
+                                    Modifier
+                                </button>
+                            {% endif %}
+                        </div>
+
+                        <div class="tags-container">
+                            {% if user.interests is not empty %}
+                                {% for interest in user.interests %}
+                                    <span class="tag">{{ interest.name }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <p class="empty-msg">Aucun centre d'intérêt renseigné.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if interestForm %}
+        <div id="interestModal" class="modal-overlay">
+            <div class="modal-content">
+
+                <h3 class="modal-title">
+                    Modifier mes centres d'intérêt
+                </h3>
+
+                {{ form_start(interestForm) }}
+
+                <div class="form-scrollable">
+                    <div class="modal-form-group">
+                        <label>Sélectionnez vos intérêts :</label>
+
+                        <div class="interests-grid">
+                            {% for child in interestForm.interests %}
+                                <div>
+                                    {{ form_widget(child) }}
+                                    {{ form_label(child) }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="modal-form-group">
+                        {{ form_row(interestForm.newInterests) }}
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-save">Enregistrer</button>
+                    <button type="button" onclick="closeInterestModal()" class="btn-cancel">Annuler</button>
+                </div>
+
+                {{ form_end(interestForm) }}
+            </div>
+        </div>
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function openInterestModal() {
+            const modal = document.getElementById('interestModal');
+            if(modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeInterestModal() {
+            const modal = document.getElementById('interestModal');
+            if(modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('interestModal');
+            if (event.target == modal) {
+                closeInterestModal();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutBtn = document.getElementById('btn-logout');
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+
+                    Swal.fire({
+                        title: 'Déjà parti ?',
+                        text: "Voulez-vous vraiment vous déconnecter ?",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Oui, déconnexion',
+                        cancelButtonText: 'Annuler',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = this.href;
+                        }
+                    });
+                });
+            }
+        });
+
+        const deleteBtn = document.getElementById('btn-delete');
+
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', function(event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    title: 'Êtes-vous sûr ?',
+                    text: "Cette action est irréversible. Toutes vos données seront perdues.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Oui, tout supprimer',
+                    cancelButtonText: 'Annuler'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('form-delete').submit();
+                    }
+                });
+            });
+        }
+
+        const revokeBtn = document.getElementById('btn-revoke');
+
+        if (revokeBtn) {
+            revokeBtn.addEventListener('click', function(event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    title: 'Arrêter le parrainage ?',
+                    text: "Voulez-vous vraiment rompre ce lien de parrainage ?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Oui, révoquer',
+                    cancelButtonText: 'Annuler',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = this.href;
+                    }
+                });
+            });
+        }
+
+        const askBtn = document.getElementById('btn-ask');
+
+        if (askBtn) {
+            askBtn.addEventListener('click', function(event) {
+                event.preventDefault();
+
+                Swal.fire({
+                    title: 'Choisir comme parrain ?',
+                    text: "Voulez-vous envoyer une demande à cet étudiant pour qu'il devienne votre parrain ?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Oui, envoyer la demande',
+                    cancelButtonText: 'Annuler',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = this.href;
+                    }
+                });
+            });
+        }
+    </script>
+{% endblock %}

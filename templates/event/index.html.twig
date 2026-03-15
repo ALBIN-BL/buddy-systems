@@ -1,0 +1,61 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/event.css') }}">
+{% endblock %}
+
+{% block title %}Liste des événements{% endblock %}
+
+{% block content %}
+    <div class="top-header-section">
+        <div class="title-card">
+            <h1>Liste des événements</h1>
+        </div>
+    </div>
+
+    <div class="mid-header-section">
+        <div class="action-container">
+            <a class="btn-yellow-full" href="/event/create">
+                + Créer un événement
+            </a>
+        </div>
+    </div>
+
+    <div class="blue-content-section">
+
+        <div class="filter-section">
+            <form method="get" action="{{ path('app_event') }}">
+                <input type="date" name="date" value="{{ currentDateFilter }}">
+                <button type="submit" class="btn-yellow-mini">Filtrer</button>
+                <a href="{{ path('app_event') }}" class="btn-dark-mini">Reset</a>
+            </form>
+        </div>
+
+        <div class="cards-container">
+            {% for event in events %}
+                <div class="event-card-item">
+                    <div class="card-meta">
+                        <span class="meta-left">
+                            Organisé par :
+                            <strong>
+                                    {{ event.organizer.lastname|capitalize }} {{ event.organizer.firstname|capitalize }}
+                            </strong>
+                        </span>
+                        <span class="meta-right">Le : {{ event.date|date('d/m/Y') }}</span>
+                    </div>
+                    <div class="card-title">
+                        {{ event.description }}
+                    </div>
+                    <div class="card-action">
+                        <a href="{{ path('app_event_show', {id: event.id}) }}">
+                            Voir les détails →
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <p style="color: white; text-align: center; font-size: 1.2vw;">Aucun événement pour le moment.</p>
+            {% endfor %}
+
+        </div>
+    </div>
+{% endblock %}

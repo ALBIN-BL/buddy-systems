@@ -1,0 +1,74 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('/styles/connected.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="dashboard-wrapper">
+        <section class="top-header-section">
+            <div class="title-card">
+                <h1>Bienvenue {{ app.user.firstname }}</h1>
+            </div>
+        </section>
+
+        <section class="white-section">
+            <div class="section-title-container">
+                <h2 class="section-title">Derniers messages</h2>
+            </div>
+
+            <div class="cards-container">
+                {% for chat in messages %}
+                    <a href="{{ path('app_chat') }}" class="card-link">
+                        <div class="event-card-item">
+                            <div class="card-meta">
+                                <span>De : {{ chat.sender.firstname }}</span>
+                                <span>Le : {{ chat.datecreation|date('d/m/Y') }}</span>
+                            </div>
+                            <div class="card-title">
+                                {{ chat.message }}
+                            </div>
+                            <div class="card-action">Répondre →</div>
+                        </div>
+                    </a>
+                {% else %}
+                    <p style="color: var(--dark-blue); font-style: italic; font-size: 1vw;">Pas de messages récents.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="blue-content-section">
+            <div class="section-title-container">
+                <h2 class="section-title">Mes prochaines activités</h2>
+            </div>
+
+            <div class="cards-container">
+                {% for event in activites %}
+                    <a href="{{ path('app_event_show', {id: event.id}) }}" class="card-link">
+                        <div class="event-card-item">
+                            <div class="card-meta">
+                                <span>
+                                    {% if event.organizer == app.user %}
+                                        <strong>Vous organisez cet événement</strong>
+                                    {% else %}
+                                        Organisé par : {{ event.organizer.firstname }}
+                                    {% endif %}
+                                </span>
+                                <span>Le : {{ event.date|date('d/m/Y') }}</span>
+                            </div>
+                            <div class="card-title">
+                                {{ event.description }}
+                            </div>
+                            <div class="card-action">
+                                Voir les détails →
+                            </div>
+                        </div>
+                    </a>
+                {% else %}
+                    <p style="color: white; text-align: center; grid-column: 1 / -1; font-size: 1vw;">Aucune activité prévue.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,1829 @@
+[
+    {
+        "name": "Abkhaze"
+    },
+    {
+        "name": "Aceh"
+    },
+    {
+        "name": "Acoli"
+    },
+    {
+        "name": "Adangme"
+    },
+    {
+        "name": "Adyghéen"
+    },
+    {
+        "name": "Afar"
+    },
+    {
+        "name": "Afrihili"
+    },
+    {
+        "name": "Afrikaans"
+    },
+    {
+        "name": "Aghem"
+    },
+    {
+        "name": "Aïnou"
+    },
+    {
+        "name": "Akan"
+    },
+    {
+        "name": "Akkadien"
+    },
+    {
+        "name": "Akoose"
+    },
+    {
+        "name": "Alabama"
+    },
+    {
+        "name": "Albanais"
+    },
+    {
+        "name": "Aléoute"
+    },
+    {
+        "name": "Algerian Arabic"
+    },
+    {
+        "name": "Allemand"
+    },
+    {
+        "name": "Allemand autrichien"
+    },
+    {
+        "name": "Allemand suisse"
+    },
+    {
+        "name": "Altaï du Sud"
+    },
+    {
+        "name": "Amazighe standard marocain"
+    },
+    {
+        "name": "American Sign Language"
+    },
+    {
+        "name": "Amharique"
+    },
+    {
+        "name": "Ancien anglais"
+    },
+    {
+        "name": "Ancien français"
+    },
+    {
+        "name": "Ancien haut allemand"
+    },
+    {
+        "name": "Ancien irlandais"
+    },
+    {
+        "name": "Angika"
+    },
+    {
+        "name": "Anglais"
+    },
+    {
+        "name": "Anglais américain"
+    },
+    {
+        "name": "Anglais australien"
+    },
+    {
+        "name": "Anglais britannique"
+    },
+    {
+        "name": "Anglais canadien"
+    },
+    {
+        "name": "Ao Naga"
+    },
+    {
+        "name": "Arabe"
+    },
+    {
+        "name": "Arabe standard moderne"
+    },
+    {
+        "name": "Arabe tchadien"
+    },
+    {
+        "name": "Aragonais"
+    },
+    {
+        "name": "Araméen"
+    },
+    {
+        "name": "Araméen samaritain"
+    },
+    {
+        "name": "Araona"
+    },
+    {
+        "name": "Arapaho"
+    },
+    {
+        "name": "Araukan"
+    },
+    {
+        "name": "Arawak"
+    },
+    {
+        "name": "Arménien"
+    },
+    {
+        "name": "Assamais"
+    },
+    {
+        "name": "Assou"
+    },
+    {
+        "name": "Asturien"
+    },
+    {
+        "name": "Atsam"
+    },
+    {
+        "name": "Avar"
+    },
+    {
+        "name": "Avestique"
+    },
+    {
+        "name": "Awadhi"
+    },
+    {
+        "name": "Aymara"
+    },
+    {
+        "name": "Azéri"
+    },
+    {
+        "name": "Bachkir"
+    },
+    {
+        "name": "Badaga"
+    },
+    {
+        "name": "Bafia"
+    },
+    {
+        "name": "Bafut"
+    },
+    {
+        "name": "Bakhtiari"
+    },
+    {
+        "name": "Balinais"
+    },
+    {
+        "name": "Baloutchi"
+    },
+    {
+        "name": "Bambara"
+    },
+    {
+        "name": "Bamoun"
+    },
+    {
+        "name": "Banjar"
+    },
+    {
+        "name": "Bas-allemand"
+    },
+    {
+        "name": "Bas-sorabe"
+    },
+    {
+        "name": "Basque"
+    },
+    {
+        "name": "Bassa"
+    },
+    {
+        "name": "Batak Toba"
+    },
+    {
+        "name": "Bavarian"
+    },
+    {
+        "name": "Bedja"
+    },
+    {
+        "name": "Bemba"
+    },
+    {
+        "name": "Béna"
+    },
+    {
+        "name": "Bengali"
+    },
+    {
+        "name": "Betawi"
+    },
+    {
+        "name": "Bhojpuri"
+    },
+    {
+        "name": "Bichelamar"
+    },
+    {
+        "name": "Biélorusse"
+    },
+    {
+        "name": "Bikol"
+    },
+    {
+        "name": "Bini"
+    },
+    {
+        "name": "Birman"
+    },
+    {
+        "name": "Bishnupriya"
+    },
+    {
+        "name": "Blin"
+    },
+    {
+        "name": "Bodo"
+    },
+    {
+        "name": "Bosniaque"
+    },
+    {
+        "name": "Boulou"
+    },
+    {
+        "name": "Bouriate"
+    },
+    {
+        "name": "Brahui"
+    },
+    {
+        "name": "Braj"
+    },
+    {
+        "name": "Breton"
+    },
+    {
+        "name": "Bugi"
+    },
+    {
+        "name": "Bulgare"
+    },
+    {
+        "name": "Caddo"
+    },
+    {
+        "name": "Cajun French"
+    },
+    {
+        "name": "Cantonais"
+    },
+    {
+        "name": "Capiznon"
+    },
+    {
+        "name": "Capverdien"
+    },
+    {
+        "name": "Carélien"
+    },
+    {
+        "name": "Caribe"
+    },
+    {
+        "name": "Catalan"
+    },
+    {
+        "name": "Cayuga"
+    },
+    {
+        "name": "Cebuano"
+    },
+    {
+        "name": "Central Dusun"
+    },
+    {
+        "name": "Central Yupik"
+    },
+    {
+        "name": "Chambala"
+    },
+    {
+        "name": "Chamorro"
+    },
+    {
+        "name": "Cherokee"
+    },
+    {
+        "name": "Cheyenne"
+    },
+    {
+        "name": "Chibcha"
+    },
+    {
+        "name": "Chimborazo Highland Quichua"
+    },
+    {
+        "name": "Chinois"
+    },
+    {
+        "name": "Chinois simplifié"
+    },
+    {
+        "name": "Chinois traditionnel"
+    },
+    {
+        "name": "Chipewyan"
+    },
+    {
+        "name": "Chleuh"
+    },
+    {
+        "name": "Choctaw"
+    },
+    {
+        "name": "Chuuk"
+    },
+    {
+        "name": "Cinghalais"
+    },
+    {
+        "name": "Comorien"
+    },
+    {
+        "name": "Copte"
+    },
+    {
+        "name": "Coréen"
+    },
+    {
+        "name": "Cornique"
+    },
+    {
+        "name": "Corse"
+    },
+    {
+        "name": "Cree"
+    },
+    {
+        "name": "Creek"
+    },
+    {
+        "name": "Créole mauricien"
+    },
+    {
+        "name": "Croate"
+    },
+    {
+        "name": "Dakota"
+    },
+    {
+        "name": "Danois"
+    },
+    {
+        "name": "Dargwa"
+    },
+    {
+        "name": "Dazaga"
+    },
+    {
+        "name": "Delaware"
+    },
+    {
+        "name": "Dinka"
+    },
+    {
+        "name": "Diola-fogny"
+    },
+    {
+        "name": "Dioula"
+    },
+    {
+        "name": "Dogri"
+    },
+    {
+        "name": "Dogrib"
+    },
+    {
+        "name": "Douala"
+    },
+    {
+        "name": "Dzongkha"
+    },
+    {
+        "name": "Écossais"
+    },
+    {
+        "name": "Efik"
+    },
+    {
+        "name": "Egyptian Arabic"
+    },
+    {
+        "name": "Égyptien ancien"
+    },
+    {
+        "name": "Ekajuk"
+    },
+    {
+        "name": "Élamite"
+    },
+    {
+        "name": "Embou"
+    },
+    {
+        "name": "Emilian"
+    },
+    {
+        "name": "Erzya"
+    },
+    {
+        "name": "Espagnol"
+    },
+    {
+        "name": "Espagnol européen"
+    },
+    {
+        "name": "Espagnol latino-américain"
+    },
+    {
+        "name": "Espagnol mexicain"
+    },
+    {
+        "name": "Espéranto"
+    },
+    {
+        "name": "Estonien"
+    },
+    {
+        "name": "Éwé"
+    },
+    {
+        "name": "Éwondo"
+    },
+    {
+        "name": "Extremaduran"
+    },
+    {
+        "name": "Fang"
+    },
+    {
+        "name": "Fanti"
+    },
+    {
+        "name": "Féroïen"
+    },
+    {
+        "name": "Fidjien"
+    },
+    {
+        "name": "Fiji Hindi"
+    },
+    {
+        "name": "Filipino"
+    },
+    {
+        "name": "Finnois"
+    },
+    {
+        "name": "Flamand"
+    },
+    {
+        "name": "Fon"
+    },
+    {
+        "name": "Frafra"
+    },
+    {
+        "name": "Français"
+    },
+    {
+        "name": "Français canadien"
+    },
+    {
+        "name": "Français suisse"
+    },
+    {
+        "name": "Francique ripuaire"
+    },
+    {
+        "name": "Franco-provençal"
+    },
+    {
+        "name": "Frioulan"
+    },
+    {
+        "name": "Frison du Nord"
+    },
+    {
+        "name": "Frison occidental"
+    },
+    {
+        "name": "Frison oriental"
+    },
+    {
+        "name": "Ga"
+    },
+    {
+        "name": "Gaélique écossais"
+    },
+    {
+        "name": "Gagaouze"
+    },
+    {
+        "name": "Galicien"
+    },
+    {
+        "name": "Gallois"
+    },
+    {
+        "name": "Gan Chinese"
+    },
+    {
+        "name": "Ganda"
+    },
+    {
+        "name": "Gayo"
+    },
+    {
+        "name": "Gbaya"
+    },
+    {
+        "name": "Géorgien"
+    },
+    {
+        "name": "Gheg Albanian"
+    },
+    {
+        "name": "Ghomala"
+    },
+    {
+        "name": "Gilaki"
+    },
+    {
+        "name": "Gilbertais"
+    },
+    {
+        "name": "Goan Konkani"
+    },
+    {
+        "name": "Gondi"
+    },
+    {
+        "name": "Gorontalo"
+    },
+    {
+        "name": "Gotique"
+    },
+    {
+        "name": "Grebo"
+    },
+    {
+        "name": "Grec"
+    },
+    {
+        "name": "Grec ancien"
+    },
+    {
+        "name": "Groenlandais"
+    },
+    {
+        "name": "Guarani"
+    },
+    {
+        "name": "Guèze"
+    },
+    {
+        "name": "Gujarati"
+    },
+    {
+        "name": "Gusii"
+    },
+    {
+        "name": "Gwichʼin"
+    },
+    {
+        "name": "Haida"
+    },
+    {
+        "name": "Haïtien"
+    },
+    {
+        "name": "Hakka Chinese"
+    },
+    {
+        "name": "Haoussa"
+    },
+    {
+        "name": "Haut-sorabe"
+    },
+    {
+        "name": "Hawaïen"
+    },
+    {
+        "name": "Hébreu"
+    },
+    {
+        "name": "Héréro"
+    },
+    {
+        "name": "Hiligaynon"
+    },
+    {
+        "name": "Hindi"
+    },
+    {
+        "name": "Hiri motu"
+    },
+    {
+        "name": "Hittite"
+    },
+    {
+        "name": "Hmong"
+    },
+    {
+        "name": "Hongrois"
+    },
+    {
+        "name": "Hupa"
+    },
+    {
+        "name": "Iakoute"
+    },
+    {
+        "name": "Iban"
+    },
+    {
+        "name": "Ibibio"
+    },
+    {
+        "name": "Ido"
+    },
+    {
+        "name": "Igbo"
+    },
+    {
+        "name": "Ilokano"
+    },
+    {
+        "name": "Indonésien"
+    },
+    {
+        "name": "Ingouche"
+    },
+    {
+        "name": "Ingrian"
+    },
+    {
+        "name": "Interlingua"
+    },
+    {
+        "name": "Interlingue"
+    },
+    {
+        "name": "Inuktitut"
+    },
+    {
+        "name": "Inupiaq"
+    },
+    {
+        "name": "Irlandais"
+    },
+    {
+        "name": "Islandais"
+    },
+    {
+        "name": "Italien"
+    },
+    {
+        "name": "Jamaican Creole English"
+    },
+    {
+        "name": "Japonais"
+    },
+    {
+        "name": "Jargon chinook"
+    },
+    {
+        "name": "Javanais"
+    },
+    {
+        "name": "Jju"
+    },
+    {
+        "name": "Judéo-arabe"
+    },
+    {
+        "name": "Judéo-persan"
+    },
+    {
+        "name": "Jutish"
+    },
+    {
+        "name": "K’iche’"
+    },
+    {
+        "name": "Kabardin"
+    },
+    {
+        "name": "Kabyle"
+    },
+    {
+        "name": "Kachin"
+    },
+    {
+        "name": "Kachoube"
+    },
+    {
+        "name": "Kaingang"
+    },
+    {
+        "name": "Kako"
+    },
+    {
+        "name": "Kalenjin"
+    },
+    {
+        "name": "Kalmouk"
+    },
+    {
+        "name": "Kamba"
+    },
+    {
+        "name": "Kanembou"
+    },
+    {
+        "name": "Kannada"
+    },
+    {
+        "name": "Kanouri"
+    },
+    {
+        "name": "Karakalpak"
+    },
+    {
+        "name": "Karatchaï balkar"
+    },
+    {
+        "name": "Kashmiri"
+    },
+    {
+        "name": "Kawi"
+    },
+    {
+        "name": "Kazakh"
+    },
+    {
+        "name": "Kenyang"
+    },
+    {
+        "name": "Khasi"
+    },
+    {
+        "name": "Khmer"
+    },
+    {
+        "name": "Khotanais"
+    },
+    {
+        "name": "Khowar"
+    },
+    {
+        "name": "Kiga"
+    },
+    {
+        "name": "Kikuyu"
+    },
+    {
+        "name": "KiMboundou"
+    },
+    {
+        "name": "Kinaray-a"
+    },
+    {
+        "name": "Kirghize"
+    },
+    {
+        "name": "Kirmanjki"
+    },
+    {
+        "name": "Klingon"
+    },
+    {
+        "name": "Kom"
+    },
+    {
+        "name": "Komi"
+    },
+    {
+        "name": "Komi-permiak"
+    },
+    {
+        "name": "Kongo"
+    },
+    {
+        "name": "Konkani"
+    },
+    {
+        "name": "Koro"
+    },
+    {
+        "name": "Kotava"
+    },
+    {
+        "name": "Koumyk"
+    },
+    {
+        "name": "Koyra chiini"
+    },
+    {
+        "name": "Koyraboro senni"
+    },
+    {
+        "name": "Kpellé"
+    },
+    {
+        "name": "Krio"
+    },
+    {
+        "name": "Kuanyama"
+    },
+    {
+        "name": "Kurde"
+    },
+    {
+        "name": "Kurukh"
+    },
+    {
+        "name": "Kusaien"
+    },
+    {
+        "name": "Kutenai"
+    },
+    {
+        "name": "Kwasio"
+    },
+    {
+        "name": "Ladino"
+    },
+    {
+        "name": "Lahnda"
+    },
+    {
+        "name": "Lakota"
+    },
+    {
+        "name": "Lamba"
+    },
+    {
+        "name": "Langi"
+    },
+    {
+        "name": "Langue indéterminée"
+    },
+    {
+        "name": "Lao"
+    },
+    {
+        "name": "Latgalian"
+    },
+    {
+        "name": "Latin"
+    },
+    {
+        "name": "Laz"
+    },
+    {
+        "name": "Letton"
+    },
+    {
+        "name": "Lezghien"
+    },
+    {
+        "name": "Ligurian"
+    },
+    {
+        "name": "Limbourgeois"
+    },
+    {
+        "name": "Lingala"
+    },
+    {
+        "name": "Lingua Franca Nova"
+    },
+    {
+        "name": "Literary Chinese"
+    },
+    {
+        "name": "Lituanien"
+    },
+    {
+        "name": "Livonian"
+    },
+    {
+        "name": "Lojban"
+    },
+    {
+        "name": "Lombard"
+    },
+    {
+        "name": "Lower Silesian"
+    },
+    {
+        "name": "Lozi"
+    },
+    {
+        "name": "Luba-katanga"
+    },
+    {
+        "name": "Luba-lulua"
+    },
+    {
+        "name": "Luiseno"
+    },
+    {
+        "name": "Lunda"
+    },
+    {
+        "name": "Luo"
+    },
+    {
+        "name": "Lushai"
+    },
+    {
+        "name": "Luxembourgeois"
+    },
+    {
+        "name": "Maba"
+    },
+    {
+        "name": "Macédonien"
+    },
+    {
+        "name": "Machame"
+    },
+    {
+        "name": "Madurais"
+    },
+    {
+        "name": "Mafa"
+    },
+    {
+        "name": "Magahi"
+    },
+    {
+        "name": "Main-Franconian"
+    },
+    {
+        "name": "Maithili"
+    },
+    {
+        "name": "Makassar"
+    },
+    {
+        "name": "Makhuwa-meetto"
+    },
+    {
+        "name": "Makonde"
+    },
+    {
+        "name": "Malais"
+    },
+    {
+        "name": "Malayalam"
+    },
+    {
+        "name": "Maldivien"
+    },
+    {
+        "name": "Malgache"
+    },
+    {
+        "name": "Maltais"
+    },
+    {
+        "name": "Mandar"
+    },
+    {
+        "name": "Mandchou"
+    },
+    {
+        "name": "Mandingue"
+    },
+    {
+        "name": "Manipuri"
+    },
+    {
+        "name": "Manx"
+    },
+    {
+        "name": "Maori"
+    },
+    {
+        "name": "Marathe"
+    },
+    {
+        "name": "Mari"
+    },
+    {
+        "name": "Marshall"
+    },
+    {
+        "name": "Marwarî"
+    },
+    {
+        "name": "Masai"
+    },
+    {
+        "name": "Mazanderani"
+    },
+    {
+        "name": "Medumba"
+    },
+    {
+        "name": "Mendé"
+    },
+    {
+        "name": "Mentawai"
+    },
+    {
+        "name": "Merou"
+    },
+    {
+        "name": "Méta’"
+    },
+    {
+        "name": "Micmac"
+    },
+    {
+        "name": "Min Nan Chinese"
+    },
+    {
+        "name": "Minangkabau"
+    },
+    {
+        "name": "Mingrelian"
+    },
+    {
+        "name": "Mirandais"
+    },
+    {
+        "name": "Mohawk"
+    },
+    {
+        "name": "Moksa"
+    },
+    {
+        "name": "Moldave"
+    },
+    {
+        "name": "Mongo"
+    },
+    {
+        "name": "Mongol"
+    },
+    {
+        "name": "Moré"
+    },
+    {
+        "name": "Moroccan Arabic"
+    },
+    {
+        "name": "Moyen anglais"
+    },
+    {
+        "name": "Moyen français"
+    },
+    {
+        "name": "Moyen haut-allemand"
+    },
+    {
+        "name": "Moyen irlandais"
+    },
+    {
+        "name": "Moyen néerlandais"
+    },
+    {
+        "name": "Multilingue"
+    },
+    {
+        "name": "Mundang"
+    },
+    {
+        "name": "Muslim Tat"
+    },
+    {
+        "name": "Myènè"
+    },
+    {
+        "name": "N’ko"
+    },
+    {
+        "name": "Nama"
+    },
+    {
+        "name": "Napolitain"
+    },
+    {
+        "name": "Nauruan"
+    },
+    {
+        "name": "Navaho"
+    },
+    {
+        "name": "Ndébélé du Nord"
+    },
+    {
+        "name": "Ndébélé du Sud"
+    },
+    {
+        "name": "Ndonga"
+    },
+    {
+        "name": "Néerlandais"
+    },
+    {
+        "name": "Népalais"
+    },
+    {
+        "name": "Newari"
+    },
+    {
+        "name": "Newarî classique"
+    },
+    {
+        "name": "Ngambay"
+    },
+    {
+        "name": "Ngiemboon"
+    },
+    {
+        "name": "Ngomba"
+    },
+    {
+        "name": "Nheengatu"
+    },
+    {
+        "name": "Nias"
+    },
+    {
+        "name": "Niué"
+    },
+    {
+        "name": "Nogaï"
+    },
+    {
+        "name": "Norvégien"
+    },
+    {
+        "name": "Norvégien bokmål"
+    },
+    {
+        "name": "Norvégien nynorsk"
+    },
+    {
+        "name": "Novial"
+    },
+    {
+        "name": "Nuer"
+    },
+    {
+        "name": "Nyamwezi"
+    },
+    {
+        "name": "Nyanja"
+    },
+    {
+        "name": "Nyankolé"
+    },
+    {
+        "name": "Nyoro"
+    },
+    {
+        "name": "Nzema"
+    },
+    {
+        "name": "Occitan"
+    },
+    {
+        "name": "Ojibwa"
+    },
+    {
+        "name": "Oluluyia"
+    },
+    {
+        "name": "Oriya"
+    },
+    {
+        "name": "Oromo"
+    },
+    {
+        "name": "Osage"
+    },
+    {
+        "name": "Ossète"
+    },
+    {
+        "name": "Oudmourte"
+    },
+    {
+        "name": "Ougaritique"
+    },
+    {
+        "name": "Ouïghour"
+    },
+    {
+        "name": "Ourdou"
+    },
+    {
+        "name": "Ouzbek"
+    },
+    {
+        "name": "Pachto"
+    },
+    {
+        "name": "Pahlavi"
+    },
+    {
+        "name": "Palatine German"
+    },
+    {
+        "name": "Palau"
+    },
+    {
+        "name": "Pali"
+    },
+    {
+        "name": "Pampangan"
+    },
+    {
+        "name": "Pangasinan"
+    },
+    {
+        "name": "Papiamento"
+    },
+    {
+        "name": "Pendjabi"
+    },
+    {
+        "name": "Pennsylvania German"
+    },
+    {
+        "name": "Persan"
+    },
+    {
+        "name": "Persan ancien"
+    },
+    {
+        "name": "Peul"
+    },
+    {
+        "name": "Phénicien"
+    },
+    {
+        "name": "Picard"
+    },
+    {
+        "name": "Piedmontese"
+    },
+    {
+        "name": "Plautdietsch"
+    },
+    {
+        "name": "Pohnpei"
+    },
+    {
+        "name": "Polonais"
+    },
+    {
+        "name": "Pontic"
+    },
+    {
+        "name": "Portugais"
+    },
+    {
+        "name": "Portugais brésilien"
+    },
+    {
+        "name": "Portugais européen"
+    },
+    {
+        "name": "Provençal ancien"
+    },
+    {
+        "name": "Prussian"
+    },
+    {
+        "name": "Quechua"
+    },
+    {
+        "name": "Racine"
+    },
+    {
+        "name": "Rajasthani"
+    },
+    {
+        "name": "Rapanui"
+    },
+    {
+        "name": "Rarotongien"
+    },
+    {
+        "name": "Riffian"
+    },
+    {
+        "name": "Romagnol"
+    },
+    {
+        "name": "Romanche"
+    },
+    {
+        "name": "Rombo"
+    },
+    {
+        "name": "Rotuman"
+    },
+    {
+        "name": "Roumain"
+    },
+    {
+        "name": "Roundi"
+    },
+    {
+        "name": "Roviana"
+    },
+    {
+        "name": "Russe"
+    },
+    {
+        "name": "Rusyn"
+    },
+    {
+        "name": "Rwa"
+    },
+    {
+        "name": "Rwanda"
+    },
+    {
+        "name": "Saho"
+    },
+    {
+        "name": "Samburu"
+    },
+    {
+        "name": "Sami d’Inari"
+    },
+    {
+        "name": "Sami de Lule"
+    },
+    {
+        "name": "Sami du Nord"
+    },
+    {
+        "name": "Sami du Sud"
+    },
+    {
+        "name": "Sami skolt"
+    },
+    {
+        "name": "Samoan"
+    },
+    {
+        "name": "Samogitian"
+    },
+    {
+        "name": "Sandawe"
+    },
+    {
+        "name": "Sangho"
+    },
+    {
+        "name": "Sangu"
+    },
+    {
+        "name": "Sans contenu linguistique"
+    },
+    {
+        "name": "Sanskrit"
+    },
+    {
+        "name": "Santal"
+    },
+    {
+        "name": "Sarde"
+    },
+    {
+        "name": "Sasak"
+    },
+    {
+        "name": "Sassarese Sardinian"
+    },
+    {
+        "name": "Saterland Frisian"
+    },
+    {
+        "name": "Saurashtra"
+    },
+    {
+        "name": "Selayar"
+    },
+    {
+        "name": "Selkoupe"
+    },
+    {
+        "name": "Sena"
+    },
+    {
+        "name": "Seneca"
+    },
+    {
+        "name": "Serbe"
+    },
+    {
+        "name": "Serbo-croate"
+    },
+    {
+        "name": "Sérère"
+    },
+    {
+        "name": "Seri"
+    },
+    {
+        "name": "Sesotho"
+    },
+    {
+        "name": "Shan"
+    },
+    {
+        "name": "Shona"
+    },
+    {
+        "name": "Sicilien"
+    },
+    {
+        "name": "Sidamo"
+    },
+    {
+        "name": "Siksika"
+    },
+    {
+        "name": "Silesian"
+    },
+    {
+        "name": "Sindhi"
+    },
+    {
+        "name": "Slavey"
+    },
+    {
+        "name": "Slavon d’église"
+    },
+    {
+        "name": "Slovaque"
+    },
+    {
+        "name": "Slovène"
+    },
+    {
+        "name": "Soga"
+    },
+    {
+        "name": "Sogdien"
+    },
+    {
+        "name": "Somali"
+    },
+    {
+        "name": "Soninké"
+    },
+    {
+        "name": "Sorani"
+    },
+    {
+        "name": "Sotho du Nord"
+    },
+    {
+        "name": "Soundanais"
+    },
+    {
+        "name": "Soussou"
+    },
+    {
+        "name": "South Azerbaijani"
+    },
+    {
+        "name": "Sranan tongo"
+    },
+    {
+        "name": "Suédois"
+    },
+    {
+        "name": "Suisse allemand"
+    },
+    {
+        "name": "Sukuma"
+    },
+    {
+        "name": "Sumérien"
+    },
+    {
+        "name": "Swahili"
+    },
+    {
+        "name": "Swahili du Congo"
+    },
+    {
+        "name": "Swati"
+    },
+    {
+        "name": "Symboles Bliss"
+    },
+    {
+        "name": "Syriaque"
+    },
+    {
+        "name": "Syriaque classique"
+    },
+    {
+        "name": "Tadjik"
+    },
+    {
+        "name": "Tagalog"
+    },
+    {
+        "name": "Tahitien"
+    },
+    {
+        "name": "Taita"
+    },
+    {
+        "name": "Talysh"
+    },
+    {
+        "name": "Tamacheq"
+    },
+    {
+        "name": "Tamazight"
+    },
+    {
+        "name": "Tamoul"
+    },
+    {
+        "name": "Taroko"
+    },
+    {
+        "name": "Tasawaq"
+    },
+    {
+        "name": "Tatar"
+    },
+    {
+        "name": "Tchaghataï"
+    },
+    {
+        "name": "Tchèque"
+    },
+    {
+        "name": "Tchétchène"
+    },
+    {
+        "name": "Tchouvache"
+    },
+    {
+        "name": "Télougou"
+    },
+    {
+        "name": "Temne"
+    },
+    {
+        "name": "Tereno"
+    },
+    {
+        "name": "Teso"
+    },
+    {
+        "name": "Tetum"
+    },
+    {
+        "name": "Thaï"
+    },
+    {
+        "name": "Tibétain"
+    },
+    {
+        "name": "Tigré"
+    },
+    {
+        "name": "Tigrigna"
+    },
+    {
+        "name": "Tiv"
+    },
+    {
+        "name": "Tlingit"
+    },
+    {
+        "name": "Tok pisin"
+    },
+    {
+        "name": "Tokelau"
+    },
+    {
+        "name": "Tonga nyasa"
+    },
+    {
+        "name": "Tonguien"
+    },
+    {
+        "name": "Tornedalen Finnish"
+    },
+    {
+        "name": "Touva"
+    },
+    {
+        "name": "Tsakhur"
+    },
+    {
+        "name": "Tsakonian"
+    },
+    {
+        "name": "Tsimshian"
+    },
+    {
+        "name": "Tsonga"
+    },
+    {
+        "name": "Tswana"
+    },
+    {
+        "name": "Tulu"
+    },
+    {
+        "name": "Tumbuka"
+    },
+    {
+        "name": "Tunisian Arabic"
+    },
+    {
+        "name": "Turc"
+    },
+    {
+        "name": "Turc de Crimée"
+    },
+    {
+        "name": "Turc ottoman"
+    },
+    {
+        "name": "Turkmène"
+    },
+    {
+        "name": "Turoyo"
+    },
+    {
+        "name": "Tuvalu"
+    },
+    {
+        "name": "Twi"
+    },
+    {
+        "name": "Tyap"
+    },
+    {
+        "name": "Tzigane"
+    },
+    {
+        "name": "Ukrainien"
+    },
+    {
+        "name": "Umbundu"
+    },
+    {
+        "name": "Vaï"
+    },
+    {
+        "name": "Valaque"
+    },
+    {
+        "name": "Venda"
+    },
+    {
+        "name": "Venetian"
+    },
+    {
+        "name": "Veps"
+    },
+    {
+        "name": "Vietnamien"
+    },
+    {
+        "name": "Vieux norrois"
+    },
+    {
+        "name": "Volapuk"
+    },
+    {
+        "name": "Võro"
+    },
+    {
+        "name": "Vote"
+    },
+    {
+        "name": "Vunjo"
+    },
+    {
+        "name": "Walamo"
+    },
+    {
+        "name": "Wallon"
+    },
+    {
+        "name": "Walser"
+    },
+    {
+        "name": "Waray"
+    },
+    {
+        "name": "Warlpiri"
+    },
+    {
+        "name": "Washo"
+    },
+    {
+        "name": "Wayuu"
+    },
+    {
+        "name": "West Flemish"
+    },
+    {
+        "name": "Western Mari"
+    },
+    {
+        "name": "Wolof"
+    },
+    {
+        "name": "Wu Chinese"
+    },
+    {
+        "name": "Xhosa"
+    },
+    {
+        "name": "Xiang Chinese"
+    },
+    {
+        "name": "Yangben"
+    },
+    {
+        "name": "Yao"
+    },
+    {
+        "name": "Yapois"
+    },
+    {
+        "name": "Yemba"
+    },
+    {
+        "name": "Yi du Sichuan"
+    },
+    {
+        "name": "Yiddish"
+    },
+    {
+        "name": "Yoruba"
+    },
+    {
+        "name": "Zapotèque"
+    },
+    {
+        "name": "Zarma"
+    },
+    {
+        "name": "Zazaki"
+    },
+    {
+        "name": "Zeelandic"
+    },
+    {
+        "name": "Zenaga"
+    },
+    {
+        "name": "Zhuang"
+    },
+    {
+        "name": "Zoroastrian Dari"
+    },
+    {
+        "name": "Zoulou"
+    },
+    {
+        "name": "Zuni"
+    }
+]

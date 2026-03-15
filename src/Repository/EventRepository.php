@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Repository;
+
+use App\Entity\Event;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+
+/**
+ * @extends ServiceEntityRepository<Event>
+ */
+class EventRepository extends ServiceEntityRepository
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, Event::class);
+    }
+
+    public function findWithDetails(int $id): ?Event
+    {
+        return $this->createQueryBuilder('e')
+            ->andWhere('e.id = :id')
+            ->setParameter('id', $id)
+            ->leftJoin('e.organizer', 'o')
+            ->addSelect('o')
+            ->leftJoin('e.participants', 'p')
+            ->addSelect('p')
+            ->leftJoin('e.location', 'l')
+            ->addSelect('l')
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    public function findFutureEvents(?string $dateSearch = null): array
+    {
+        $qb = $this->createQueryBuilder('e')
+            ->leftJoin('e.organizer', 'o')
+            ->addSelect('o')
+            ->leftJoin('e.location', 'l')
+            ->addSelect('l')
+            ->orderBy('e.date', 'ASC');
+        if ($dateSearch) {
+            $qb->andWhere('e.date = :selectedDate')
+                ->setParameter('selectedDate', new \DateTime($dateSearch));
+        } else {
+            $qb->andWhere('e.date >= :today')
+                ->setParameter('today', new \DateTime());
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
+    //    /**
+    //     * @return Event[] Returns an array of Event objects
+    //     */
+    //    public function findByExampleField($value): array
+    //    {
+    //        return $this->createQueryBuilder('e')
+    //            ->andWhere('e.exampleField = :val')
+    //            ->setParameter('val', $value)
+    //            ->orderBy('e.id', 'ASC')
+    //            ->setMaxResults(10)
+    //            ->getQuery()
+    //            ->getResult()
+    //        ;
+    //    }
+
+    //    public function findOneBySomeField($value): ?Event
+    //    {
+    //        return $this->createQueryBuilder('e')
+    //            ->andWhere('e.exampleField = :val')
+    //            ->setParameter('val', $value)
+    //            ->getQuery()
+    //            ->getOneOrNullResult()
+    //        ;
+    //    }
+}

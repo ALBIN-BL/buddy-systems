@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta lang="fr">
+        <meta media="screen">
+        <title>S'enregistrer | Buddy System</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ asset('styles/login.css') }}">
+    </head>
+    <body>
+        <div class="logo-box">
+             <a href="{{ path('app_accueil') }}"> <img src="{{ asset('img/logo.png') }}" alt="Logo buddy system" class="logo"> </a>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="login-container">
+            <h1>S'inscrire</h1>
+            <form method="post">
+                {{ form_start(form) }}
+                    {{ form_row(form.lastname, {label: 'Nom'}) }}
+                    {{ form_row(form.firstname, {label: 'Prénom'}) }}
+                    {{ form_row(form.datebirth, {label: 'Date de naissance'}) }}
+                    {{ form_row(form.email) }}
+                    {{ form_row(form.sha512pass, {label: 'Mots de Passe'}) }}
+                    {{ form_row(form.roles, {label: "Type d'utilisateur"}) }}
+                    {{ form_row(form.save, {label: 'Confirmer'}) }}
+                {{ form_end(form) }}
+            </form>
+        </div>
+    </body>
+</html>

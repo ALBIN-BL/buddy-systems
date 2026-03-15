@@ -1,0 +1,64 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}
+    Report de
+    {% if report.author is null %}
+        Utilisateur supprimé
+    {% else %}
+        {{ report.author.lastname|capitalize }} {{ report.author.firstname|capitalize }}
+    {% endif %}
+
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/report.css') }}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="show">
+        <h1>
+            Message signalé par
+        {% if report.author is null %}
+            Utilisateur supprimé
+        {% else %}
+            {{ report.author.firstname }} {{ report.author.lastname }}
+        {% endif %}
+        </h1>
+        <div class="reason">raison: {{ report.reason }}</div>
+        <div class="chat">chat: {{ report.chat.message }}</div>
+        <div class="chat">
+            Message envoyé par:
+            {% if report.chat.sender is null %}
+                Utilisateur supprimé
+            {% else %}
+                {{ report.chat.sender.lastname }} {{ report.chat.sender.firstname }}
+            {% endif %}
+
+        </div>
+
+        {% if report.moderator is null %}
+            <div>Personne ne s'est encore occupé de ce signalement</div>
+        {% else %}
+            <div>{{ report.moderator.firstname }} {{ report.moderator.lastname }} s'est occupé de ce signalement</div>
+        {% endif %}
+
+        <h2>Note du modérateur</h2>
+        {{ form_start(form) }}
+            {{ form_row(form.note, {label: ' '}) }}
+
+        {% if report.note is null %}
+            {{ form_widget(form.save, {label: 'Sauvegarder'}) }}
+        {% else %}
+            {{ form_widget(form.save, {label: 'Modifier'}) }}
+        {% endif %}
+
+        {% if report.chat.sender is not null %}
+            {{ form_widget(form.delete, {label: "Supprimer l'utilisateur"}) }}
+        {% endif %}
+
+        {{ form_end(form) }}
+
+    </div>
+
+{% endblock %}

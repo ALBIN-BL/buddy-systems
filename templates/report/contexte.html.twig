@@ -1,0 +1,55 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Report - Todo {% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/report.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_back_ios,arrow_forward_ios" />
+
+{% endblock %}
+
+{% block content %}
+
+    <div class="reports">
+    {% if reports|length <= 0 %}
+        <div style="font-size: 2vw">Aucun report trouvé</div>
+    {% else %}
+        {% for report in reports %}
+            <a href="{{ path('app_report_show', {id: report.id}) }}" class="report">
+                <div id="author">
+                {% if report.author is null %}
+                    Utilisateur supprimé
+                {% else %}
+                     {{ report.author.lastname|capitalize }} {{ report.author.firstname|capitalize }}
+                {% endif %}
+                </div>
+                <div id="chat"> {{ report.chat.message }}</div>
+                <div id="reason"> {{ report.reason }}</div>
+            </a>
+
+        {% endfor %}
+
+    </div>
+    {# Report that need to be review #}
+    <footer>
+        {% if maxpage > 1 %}
+            Page:
+            <a href="{{ path(app.request.attributes.get('_route'), {page: 1}) }}">
+            <span class="material-symbols-outlined">
+                arrow_back_ios
+            </span>
+            </a>
+
+            {% for i in range(max(page - 3, 1), min(page + 3, maxpage)) %}
+                <a href="{{ path(app.request.attributes.get('_route'), {page: i}) }}">{{ i }} </a>
+            {% endfor %}
+
+            <a href="{{ path(app.request.attributes.get('_route'), {page: maxpage}) }}">
+            <span class="material-symbols-outlined">
+                arrow_forward_ios
+            </span>
+            </a>
+        {% endif %}
+    </footer>
+    {% endif %}
+{% endblock %}

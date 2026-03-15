@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta lang="fr">
+        <meta media="screen">
+        <title>Connection | Buddy System</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ asset('styles/login.css') }}">
+    </head>
+    <body>
+        <div class="logo-box">
+             <a href="{{ path('app_accueil') }}"> <img src="{{ asset('img/logo.png') }}" alt="Logo buddy system" class="logo"> </a>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="login-container">
+            <h1 style="font-size: 40px; margin-bottom: 40px">Se connecter</h1>
+            <form method="post">
+
+                {# TODO: Remove this when the profil page is done #}
+                {% if app.user %}
+                    <div class="mb-3">
+                        You are logged in as {{ app.user.userIdentifier }}, <a
+                                href="{{ path('app_logout') }}">Logout</a>
+                    </div>
+                {% endif %}
+
+                {# Invalid credential #}
+                {% if error %}
+                    <div class="invalid-credential">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                {% endif %}
+
+                <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control"
+                       autocomplete="email" required autofocus placeholder="Address Mail">
+                <input type="password" name="_password" id="password" class="form-control"
+                       autocomplete="current-password"
+                       required placeholder="Mots de passe">
+
+                {# TODO: send a mail when user forgot his password with a dedicated controller #}
+                <div class="forgot-password">
+                    <a href="#">Mots de passe oublié ?</a>
+                </div>
+
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection"
+                       value="{{ csrf_token('authenticate') }}">
+
+                <button class="btn-login" type="submit">
+                    Confirmer
+                </button>
+            </form>
+            {#
+            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+            See https://symfony.com/doc/current/security/remember_me.html
+
+            <div class="checkbox mb-3">
+                <input type="checkbox" name="_remember_me" id="_remember_me">
+                <label for="_remember_me">Remember me</label>
+            </div>
+            #}
+        </div>
+    </body>
+</html>

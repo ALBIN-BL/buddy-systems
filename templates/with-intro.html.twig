@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block header %}
+    <ul class="subsection-header">
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/chat/">Chat</a></li>
+        <li><a href="/event/">Événements</a></li>
+        {% if not is_granted('ROLE_BUDDY') %}
+            <li><a href="/trouver-buddy/">Trouves ton Buddy</a></li>
+        {% endif %}
+        <li><a href="/guide/">Guides</a></li>
+        <li><a href="/profile/">Profil</a></li>
+        {% if is_granted('ROLE_ADMIN') %}
+            <li><a href="/report/">Report</a></li>
+        {% endif %}
+    </ul>
+{% endblock %}
+
+{% block content %}
+    <div class="intro">
+        {% block intro %}{% endblock %}
+    </div>
+{% endblock %}

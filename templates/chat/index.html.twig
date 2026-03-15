@@ -1,0 +1,180 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Chat {% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/chat.css') }}">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=report,send"/>
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        function toggleMenu() {
+            document.getElementById("showContact").classList.toggle("show");
+        }
+
+        // Close the menu if the user click anywhere else
+        window.onclick = function (event) {
+            if (!event.target.matches('.menu-button')) {
+                const contactsContent = document.getElementsByClassName("showContact-content");
+                for (let i = 0; i < contactsContent.length; i++) {
+                    const openDropdown = contactsContent[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        function sendMessage() {
+            //TODO handle media + verify if the user is in the group
+
+            //Get the message
+            const textrow = document.getElementsByClassName("type-message");
+            const message = textrow.item(0).value
+
+            // If the message is none, do nothing
+            if (!message) {
+                alert("Le message est vide !");
+                return;
+            }
+
+            // prepare the data (json)
+            const data = {
+                content: message,
+                groupId: {{ id }}
+            };
+
+            // use fetch to send the data
+
+            fetch('/chat/' + {{ id }} + '/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    }
+                    throw new Error('Network error');
+                })
+                .then(data => {
+                    console.log('Succes:', data);
+                    // Empty the text
+                    textrow.item(0).value = "";
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                });
+        }
+    </script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+{% endblock %}
+
+{% block content %}
+
+    {# We put everything in another div because .content use a flex and it break everything #}
+    <div class="app-container">
+
+        <div class="dropdown">
+            {# Button to open and close the group menus #}
+            <button onclick="toggleMenu()" class="menu-button">
+                <span class="material-symbols-rounded">menu</span>
+            </button>
+
+            {##}
+            <div id="showContact" class="showContact-content">
+                {% for group in groupsInfo %}
+                    <a href="{{ path('app_chat_show', {id: group.id}) }}" class="conv-item">
+                        {# Profile pic (by default for now) #}
+                        {% if groupsInfo[id].profilePicture is null %}
+                            <img src="{{ asset('img/accueil/profile.png') }}" class="avatar-sm">
+                        {% else %}
+                            <img src="data:image/png;base64,{{ groupsInfo[id].profilePicture }}" class="avatar-sm">
+                        {% endif %}
+                        <div class="conv-details">
+
+                            <span class="user-name">
+
+                            {# A user can be null, in this case he has or an admin deleted his account, we need to handle that case #}
+                            {% if group.users is not empty %}
+                                {% for users in group.users %}
+                                    {% if users.lastname is empty %}
+                                        Utilisateur supprimé
+                                    {% else %}
+                                        {{ users.lastname|capitalize }} {{ users.firstname|capitalize }}
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                Utilisateur supprimé
+                            {% endif %}
+
+                            </span>
+                            <p class="last-msg">{{ group.lastMessages|slice(0, 21) }} <span
+                                    style="color: #4a5568">{{ group.timeSince }}h</span></p>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# --- Main: .chat --- #}
+        {% if id != -1 %}
+        <main class="chat-area">
+            {# People info Info #}
+            <header class="chat-header">
+                <div class="header-user">
+                    {% if groupsInfo[id].profilePicture is null %}
+                        <img src="{{ asset('img/accueil/profile.png') }}" class="avatar-sm">
+                    {% else %}
+                        <img src="data:image/png;base64,{{ groupsInfo[id].profilePicture }}" class="avatar-sm">
+                    {% endif %}
+                    <span class="header-name">
+                        {% if groupsInfo[id].users is not empty %}
+                            {% for users in groupsInfo[id].users %}
+                                {% if users.lastname is empty %}
+                                    Utilisateur supprimé
+                                {% else %}
+                                    {{ users.lastname|capitalize }} {{ users.firstname|capitalize }}
+                                {% endif %}
+                            {% endfor %}
+                        {% else %}
+                            Utilisateur supprimé
+                        {% endif %}
+                        </span>
+                </div>
+            </header>
+
+            {# the conversation will load dynamically with another .twig #}
+            <div class="conversation"
+                 hx-get="{{ path('app_chat_message', {id: id}) }}"
+                 hx-trigger="load, every 2s ">
+                Chargement des messages...
+            </div>
+
+            {# Write message + media + send #}
+            <footer class="chat-input-area">
+                <div class="input-wrapper">
+                    {# TODO impl media #}
+                    {# <button class="btn-icon">Media</button> #}
+                    <input type="text" placeholder="Tapez un message..." class="type-message">
+                    <button class="button-send" onclick="sendMessage()"><span class="material-symbols-outlined">
+send
+</span></button>
+                </div>
+            </footer>
+        </main>
+
+            {% else %}
+                <div class="no-conv">
+                    Aucune conversation pour le moment, Pour trouver quelqu'un avec qui discuter&nbsp;<a href="/trouver-buddy/" style="display: flex">cliquez ici</a>
+                </div>
+
+        {% endif %}
+    </div>
+
+{% endblock %}

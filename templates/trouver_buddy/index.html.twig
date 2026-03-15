@@ -1,0 +1,66 @@
+{% extends 'with-intro.html.twig' %}
+
+{% block title %}Trouves ton Buddy{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/trouver-buddy.css') }}">
+{% endblock %}
+{% block content %}
+    <div class="intro">
+        <div class="trouve-intro-text">
+            <h1>Trouver un Buddy</h1>
+            <p>Recherchez un étudiant local ou international selon vos centres d'intérêt.</p>
+        </div>
+        <img src="{{ asset('/img/trouver-buddy/trouver_un_buddy.webp') }}" alt="image d'illustration">
+    </div>
+    <div class="trouve-search">
+        {{ form_start(form) }}
+        {{ form_row(form.name, {label: 'Nom ou Prénom'}, {placeholder: 'test'}) }}
+        <span title="Appuyez sur Ctrl + Clique pour une sélection multiple.">
+            {{ form_row(form.language, {label: 'Langues'}) }}
+        </span>
+        <span title="Appuyez sur Ctrl + Clique pour une sélection multiple">
+            {{ form_row(form.interest, {label: 'Centres d\'intérêts'}) }}
+        </span>
+        {{ form_row(form.study, {label: 'Formation'}) }}
+        {{ form_row(form.save, {label: 'Rechercher'}) }}
+        {{ form_end(form) }}
+        <a href="/trouver-buddy/" class="trouve-filter-btn">Réinitialiser les filtres</a>
+    </div>
+    <div class="trouve-students">
+        {% if buddys is empty %}
+            <p>Aucun Buddy pour votre recherche...</p>
+        {% else %}
+            {% for buddy in buddys %}
+                <div class="trouve-buddy">
+                    <a href="/profile/{{ buddy.id }}" class="trouve-profile">
+                        <div class="trouve-buddy-header">
+                        {% if buddy.getAvatarBase64 %}
+                            <img src="data:image/png;base64,{{ buddy.getavatarBase64 }}" alt="avatar">
+                        {% else %}
+                            <img src="https://ui-avatars.com/api/?name={{ buddy.lastname|capitalize }}+{{ buddy.firstname|capitalize }}&background=d1d5db&color=333&size=128&bold=true" alt="Initiales de {{ buddy.firstname|capitalize }}"/>
+                        {% endif %}
+                            <div class="trouve-buddy-header-text">
+                                <p><b>{{ buddy.firstname|capitalize }} {{ buddy.lastname|capitalize }}</b></p>
+                                <p>{{ buddy.study|capitalize }}</p>
+                            </div>
+                        </div>
+                        <ul class="trouver-lang">
+                            {% for language in buddy.languages %}
+                                <li>{{ language.name }}</li>
+                            {% endfor %}
+                        </ul>
+                        <ul class="trouver-interest">
+                            {% for interest in buddy.interests %}
+                                <li>{{ interest.name }}</li>
+                            {% endfor %}
+                        </ul>
+                    </a>
+                    <a href="/profile/ask-sponsorship/{{ buddy.id }}" class="ask-sponsorship">
+                        Demande de parrainage
+                    </a>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+{% endblock %}
